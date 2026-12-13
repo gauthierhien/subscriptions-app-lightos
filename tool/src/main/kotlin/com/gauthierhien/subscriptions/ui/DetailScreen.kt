@@ -14,6 +14,7 @@ import com.thelightphone.sdk.LightViewModel
 import com.thelightphone.sdk.SealedLightActivity
 import com.thelightphone.sdk.ui.LightBarButton
 import com.thelightphone.sdk.ui.LightBottomBar
+import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
 import com.thelightphone.sdk.ui.LightTopBar
@@ -40,7 +41,11 @@ class DetailScreen(sealedActivity: SealedLightActivity, private val id: String) 
         val s = items.firstOrNull { it.id == id }
 
         Scaffold {
-            LightTopBar(center = LightTopBarCenter.Text("Subscription"))
+            LightTopBar(
+                // A pushed screen, not a sheet: back sits top left, as in the SDK examples.
+                leftButton = LightBarButton.LightIcon(icon = LightIcons.BACK, contentDescription = "Back", onClick = { goBack() }),
+                center = LightTopBarCenter.Text("Subscription"),
+            )
             if (s == null) {
                 LightText(text = "This subscription no longer exists.", variant = LightTextVariant.Copy, modifier = Modifier.padding(1f.gridUnitsAsDp()))
                 return@Scaffold

@@ -63,11 +63,7 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
         val totals = Totals.of(items, currency, rates)
 
         Scaffold {
-            LightTopBar(
-                leftButton = LightBarButton.LightIcon(icon = LightIcons.SETTINGS, contentDescription = "Settings", onClick = ::openSettings),
-                center = LightTopBarCenter.Text("Subscriptions"),
-                rightButton = LightBarButton.LightIcon(icon = LightIcons.ADD, contentDescription = "Add", onClick = { navigateTo({ EditScreen(it, null) }) }),
-            )
+            LightTopBar(center = LightTopBarCenter.Text("Subscriptions"))
 
             ScrollColumn(Modifier.weight(1f)) {
                 if (items.isEmpty()) {
@@ -79,8 +75,15 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
                     )
                 } else {
                     Column(Modifier.fillMaxWidth().padding(bottom = 1f.gridUnitsAsDp())) {
-                        LightText(text = "${Format.money(totals.annual, currency)} / year", variant = LightTextVariant.Heading, maxLines = 1)
-                        LightText(text = "${Format.money(totals.monthly, currency)} / month", variant = LightTextVariant.Copy, maxLines = 1)
+                        // The yearly total is the figure the screen is about: as large as the Calendar
+                        // keypad's digits while it fits the width (about 9 characters), smaller beyond.
+                        val annual = Format.money(totals.annual, currency)
+                        LightText(
+                            text = annual,
+                            variant = if (annual.length <= 9) LightTextVariant.Title else LightTextVariant.Subtitle,
+                            maxLines = 1,
+                        )
+                        LightText(text = "per year, ${Format.money(totals.monthly, currency)} per month", variant = LightTextVariant.Copy, maxLines = 1)
                         if (totals.excluded > 0) {
                             LightText(text = Format.excluded(totals.excluded), variant = LightTextVariant.Fine, lighten = true)
                         }
@@ -90,8 +93,11 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
             }
 
             LightBottomBar(
+                // Icon, text, icon: the SDK's mixed bottom bar layout.
                 items = listOf(
+                    LightBarButton.LightIcon(icon = LightIcons.SETTINGS, contentDescription = "Settings", onClick = ::openSettings),
                     LightBarButton.Text(text = "SORT", contentDescription = "Sort by", onClick = { openSort(settings.sortOrder) }),
+                    LightBarButton.LightIcon(icon = LightIcons.ADD, contentDescription = "Add", onClick = { navigateTo({ EditScreen(it, null) }) }),
                 ),
             )
         }

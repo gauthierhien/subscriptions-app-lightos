@@ -17,6 +17,7 @@ import com.thelightphone.sdk.LightViewModel
 import com.thelightphone.sdk.SealedLightActivity
 import com.thelightphone.sdk.ui.LightBarButton
 import com.thelightphone.sdk.ui.LightBottomBar
+import com.thelightphone.sdk.ui.LightIcons
 import com.thelightphone.sdk.ui.LightText
 import com.thelightphone.sdk.ui.LightTextVariant
 import com.thelightphone.sdk.ui.LightTopBar
@@ -59,7 +60,11 @@ class SettingsScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, Se
         val currency = settings.displayCurrency
 
         Scaffold {
-            LightTopBar(center = LightTopBarCenter.Text("Settings"))
+            LightTopBar(
+                // A pushed screen, not a sheet: back sits top left, as in the SDK examples.
+                leftButton = LightBarButton.LightIcon(icon = LightIcons.BACK, contentDescription = "Back", onClick = { goBack() }),
+                center = LightTopBarCenter.Text("Settings"),
+            )
             ScrollColumn(Modifier.weight(1f)) {
                 Column(verticalArrangement = Arrangement.spacedBy(0.4f.gridUnitsAsDp())) {
                     ValueField("Display currency", Currencies.label(currency)) { pickCurrency(currency) }
