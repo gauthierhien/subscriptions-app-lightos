@@ -2,8 +2,8 @@
 id = "com.gauthierhien.subscriptions"
 label = "Subscriptions"
 versionCode = 1
-versionName = "0.1.0"
-permissions = []
+versionName = "1.0.0"
+permissions = ["android.permission.INTERNET"]
 capabilities = ["tool-manager-provider"]
 orientation = "portrait"
 # for the LightOS emulator, use the line below and build with -DlightSdk.allowAltServerPackage=true

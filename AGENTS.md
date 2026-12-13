@@ -19,6 +19,16 @@ $ANDROID_HOME/platform-tools/adb install -r tool/build/outputs/apk/debug/tool-de
 
 Light Phone III (USB cable, Tool Manager open): `./gradlew :tool:assembleDebug && python3 tool/scripts/upload_tool.py http://lightphone-4422.local:54448 device/auth-key.txt`. Check the APK date before uploading. Quit and relaunch the phone's Tool Manager after an install. Shut the emulator down when done (`adb emu kill`).
 
+## Code layout
+
+- `model/` (Subscription, Settings), `logic/` (Schedule, Money/Totals/Sorting, Rates with the bundled ECB snapshot, Format, Currencies, Draft) and `store/` (Repository, RatesCache, RatesFetcher) have no `android.*` import: they are covered by the JVM tests.
+- `ui/`: List (initial screen), Detail, Edit, Settings, pickers (date grid from Countdowns, amount keypad, interval), choice and delete screens.
+- `SubscriptionsEntryPoint.kt`: Tool Manager folder, `VERSION` (kept equal to `lighttool.toml` by a test) and the shared repository.
+
+## Exchange rates
+
+ECB `eurofxref-daily.xml`, at most one request per calendar day when the list opens (UPDATE RATES in Settings forces one). The last download is cached in the tool's private `files/rates/` (not in the Tool Manager folder, not backed up); without it the snapshot in `logic/Rates.kt` is used. www.ecb.europa.eu chains to "Sectigo Public Server Authentication Root E46", missing from Android 14's store (checked on the emulator 2026-12-13): `store/EcbTrust` retries the request trusting the system roots plus that root. To refresh the snapshot before a release, paste the current feed's `<Cube>` lines into `Rates.kt` and update `snapshotHasTheEcbCurrencies`.
+
 ## Data
 
 `files/shared/subscriptions/subscriptions.json` and `settings.json`, through `LightFileShare.writeBytes` (atomic). Read them on the emulator with `adb shell run-as com.gauthierhien.subscriptions cat files/shared/subscriptions/...`.
