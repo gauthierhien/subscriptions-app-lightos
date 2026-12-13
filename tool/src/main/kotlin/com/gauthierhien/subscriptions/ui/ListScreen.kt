@@ -75,12 +75,11 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
                     )
                 } else {
                     Column(Modifier.fillMaxWidth().padding(bottom = 1f.gridUnitsAsDp())) {
-                        // The yearly total is the figure the screen is about: as large as the Calendar
-                        // keypad's digits while it fits the width (about 9 characters), smaller beyond.
+                        // The yearly total leads, one step below Title (Subtitle, 52 sp).
                         val annual = Format.money(totals.annual, currency)
                         LightText(
                             text = annual,
-                            variant = if (annual.length <= 9) LightTextVariant.Title else LightTextVariant.Subtitle,
+                            variant = LightTextVariant.Subtitle,
                             maxLines = 1,
                         )
                         LightText(text = "per year, ${Format.money(totals.monthly, currency)} per month", variant = LightTextVariant.Copy, maxLines = 1)
