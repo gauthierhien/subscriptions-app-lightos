@@ -45,7 +45,7 @@ Stockage : `files/shared/subscriptions/subscriptions.json` et `settings.json` vi
 ## 4. Devises (approche iOS, ADR-011 et ADR-026)
 
 - Taux de référence BCE (`eurofxref-daily.xml`), conversions croisées via l'EUR. Un instantané est embarqué dans l'APK : le tool fonctionne hors ligne dès le premier lancement.
-- Rafraîchissement : au plus une fois par jour calendaire, à l'ouverture, si le réseau est disponible (permission `INTERNET`, une seule requête vers ecb.europa.eu, sans aucune donnée utilisateur). Échec silencieux, on garde les derniers taux. Date des taux visible dans Settings. Décidé le 2026-12-13 : rafraîchissement quotidien retenu, avec l'instantané embarqué en repli.
+- Rafraîchissement : au plus une fois par jour calendaire, à l'ouverture, si le réseau est disponible (permission `INTERNET`, une seule requête vers ecb.europa.eu, sans aucune donnée utilisateur). Échec silencieux, on garde les derniers taux. Date des taux visible dans Settings (bouton UPDATE RATES). Le dernier fichier téléchargé est un cache privé du tool (`files/rates/`), hors du dossier Tool Manager. Décidé le 2026-12-13 : rafraîchissement quotidien retenu, avec l'instantané embarqué en repli.
 - Chaque ligne montre le montant **natif** de l'abonnement. Seuls les totaux, le tri par coût annuel et les équivalents du détail sont convertis.
 - Devise sans taux BCE : l'abonnement s'affiche normalement mais est exclu des totaux, avec une ligne discrète « 1 subscription not included ». Jamais de taux inventé, jamais de total faux. En tri par coût annuel, ces abonnements passent en fin de liste, par nom.
 
@@ -59,7 +59,7 @@ Composants natifs du SDK en priorité (`LightText`, `LightIcon`, barres et liste
    - Barre : `+` (ajout) et `SORT` (choix Next payment, Annual cost, Name), accès Settings.
    - Vide : « No subscriptions yet. » et le bouton `+`.
 2. **Detail** : nom, `€9.99 every month`, prochaine échéance (date complète), équivalents mensuel et annuel convertis (ou « No exchange rate for XXX »), notes. Barre : `EDIT`.
-3. **Edit / Add** : Name, Amount (pavé numérique), Currency (liste, devises BCE d'abord), Every (nombre + unité), Next payment (sélecteur de date de Countdowns/Babylog), Notes. Barre : `SAVE` (inactif tant que nom ou montant invalides). En édition, `DELETE` en bas, puis écran de confirmation.
+3. **Edit / Add** : Name, Amount (pavé numérique), Currency (liste par nom, devises BCE d'abord, puis les autres sous « Not included in totals »), Every (nombre + unité), Next payment (sélecteur de date de Countdowns/Babylog), Notes. Barre : `SAVE` (inactif tant que nom ou montant invalides). En édition, `DELETE` en bas, puis écran de confirmation.
 4. **Settings** : Display currency, date des taux (et refresh), About (version, lien vers le dépôt public).
 
 ## 6. Critères d'acceptation
