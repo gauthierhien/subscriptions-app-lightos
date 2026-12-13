@@ -31,7 +31,7 @@ Un abonnement (`Subscription`) :
 | `notes` | texte ou null | Facultatif. |
 | `createdAt` | instant | Départage les tris. |
 
-Réglages (`settings.json`) : `displayCurrency` (défaut EUR, à confirmer selon la locale LightOS), `sort` (`nextDue` défaut, `annualCost`, `name`).
+Réglages (`settings.json`) : `displayCurrency` (défaut USD, décidé le 2026-12-13), `sort` (`nextDue` défaut, `annualCost`, `name`).
 
 Stockage : `files/shared/subscriptions/subscriptions.json` et `settings.json` via `LightFileShare.writeBytes` (écriture atomique), visibles et sauvegardés par le Tool Manager. Un fichier illisible est renommé `.bad` et la liste repart vide, comme Babylog. Le format porte un champ `version: 1`.
 
@@ -45,7 +45,7 @@ Stockage : `files/shared/subscriptions/subscriptions.json` et `settings.json` vi
 ## 4. Devises (approche iOS, ADR-011 et ADR-026)
 
 - Taux de référence BCE (`eurofxref-daily.xml`), conversions croisées via l'EUR. Un instantané est embarqué dans l'APK : le tool fonctionne hors ligne dès le premier lancement.
-- Rafraîchissement : au plus une fois par jour calendaire, à l'ouverture, si le réseau est disponible (permission `INTERNET`, une seule requête vers ecb.europa.eu, sans aucune donnée utilisateur). Échec silencieux, on garde les derniers taux. Date des taux visible dans Settings. Point à valider avec Gauthier : on peut aussi rester 100 % hors ligne avec l'instantané embarqué, au prix de taux qui vieillissent.
+- Rafraîchissement : au plus une fois par jour calendaire, à l'ouverture, si le réseau est disponible (permission `INTERNET`, une seule requête vers ecb.europa.eu, sans aucune donnée utilisateur). Échec silencieux, on garde les derniers taux. Date des taux visible dans Settings. Décidé le 2026-12-13 : rafraîchissement quotidien retenu, avec l'instantané embarqué en repli.
 - Chaque ligne montre le montant **natif** de l'abonnement. Seuls les totaux, le tri par coût annuel et les équivalents du détail sont convertis.
 - Devise sans taux BCE : l'abonnement s'affiche normalement mais est exclu des totaux, avec une ligne discrète « 1 subscription not included ». Jamais de taux inventé, jamais de total faux. En tri par coût annuel, ces abonnements passent en fin de liste, par nom.
 
