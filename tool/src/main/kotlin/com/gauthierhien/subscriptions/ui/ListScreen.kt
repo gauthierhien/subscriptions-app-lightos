@@ -11,6 +11,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.gauthierhien.subscriptions.SubscriptionsApp
 import com.gauthierhien.subscriptions.logic.Format
@@ -74,17 +75,26 @@ class ListScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, ListVi
                         modifier = Modifier.padding(top = 1f.gridUnitsAsDp()),
                     )
                 } else {
-                    Column(Modifier.fillMaxWidth().padding(bottom = 1f.gridUnitsAsDp())) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(top = 1.5f.gridUnitsAsDp(), bottom = 2f.gridUnitsAsDp()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
                         // The yearly total leads, one step below Title (Subtitle, 52 sp).
                         val annual = Format.money(totals.annual, currency)
                         LightText(
                             text = annual,
                             variant = LightTextVariant.Subtitle,
+                            align = TextAlign.Center,
                             maxLines = 1,
                         )
-                        LightText(text = "per year, ${Format.money(totals.monthly, currency)} per month", variant = LightTextVariant.Copy, maxLines = 1)
+                        LightText(
+                            text = "per year, ${Format.money(totals.monthly, currency)} per month",
+                            variant = LightTextVariant.Copy,
+                            align = TextAlign.Center,
+                            maxLines = 1,
+                        )
                         if (totals.excluded > 0) {
-                            LightText(text = Format.excluded(totals.excluded), variant = LightTextVariant.Fine, lighten = true)
+                            LightText(text = Format.excluded(totals.excluded), variant = LightTextVariant.Fine, align = TextAlign.Center, lighten = true)
                         }
                     }
                     sorted.forEach { Row(it, today) }
