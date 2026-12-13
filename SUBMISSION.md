@@ -42,11 +42,11 @@ Synthèse au 2026-12-12 : dépôt `light-sdk` 0.4.4 (README « Submitting Your T
 
 ## Checklist de soumission
 
-- [ ] SDK à jour avec `upstream`, build release propre en local
-- [ ] `lighttool.toml` : `versionName = "1.0.0"`, `versionCode` correct, `serverPackage = "com.lightos"`
-- [ ] Test complet sur le LP3 (mode avion inclus) et sauvegarde Tool Manager vérifiée
-- [ ] README public : description, données locales, requête BCE annoncée, licence
-- [ ] Captures 1080 × 1240 dans `captures/submit/`
+- [x] SDK à jour avec `upstream` (0.4.4, vérifié le 2026-12-13), build release propre en local
+- [x] `lighttool.toml` : `versionName = "1.0.0"`, `versionCode` correct, `serverPackage = "com.lightos"`
+- [x] Test complet sur le LP3 (mode avion inclus), GAU-587 ; sauvegarde Tool Manager reportée à GAU-589, non bloquante
+- [x] README public : description, données locales, requête BCE annoncée, licence
+- [x] Captures 1080 × 1240 dans `captures/submit/`
 - [ ] Dépôt public (accord Gauthier), tag `v1.0.0`
 - [ ] Tool créé sur le dashboard, image ajoutée, build soumise
 - [ ] Version approuvée et visible sur tools.thelightphone.com

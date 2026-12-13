@@ -1,3 +1,27 @@
+# Subscriptions for the Light Phone III
+
+Keep track of your active subscriptions, what they cost, and when the next payment is due.
+
+Subscriptions is a community tool for LightOS, built with the [Light SDK](https://github.com/lightphone/light-sdk). The tool lives in [`tool/`](tool); the rest of this repository is the SDK it is built against.
+
+- **One list.** Your active subscriptions, sorted by next payment, by annual cost or by name.
+- **The totals that matter.** What you spend per month and per year, at the top of the list.
+- **Any billing period.** Every N days, weeks, months or years.
+- **Any currency.** Each subscription keeps its own currency; totals are converted with the European Central Bank reference rates. A subscription in a currency the ECB does not publish stays in the list but is left out of the totals, never estimated.
+- **Nothing more.** No charts, no reminders, no account.
+
+## Privacy
+
+Your subscriptions are stored only on your phone, in the tool's folder (visible in the Light Tool Manager). There is no account, no analytics and no tracking.
+
+The only network request is a download of the public ECB reference rates file (`https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml`), at most once a day when the list opens, or when you tap UPDATE RATES in Settings. No user data is sent. Without a connection, the tool uses the last rates it downloaded, or a snapshot bundled with it, and works fully offline.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
+
+---
+
 # light-sdk
 or: a tool for building Tools
 
