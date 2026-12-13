@@ -65,7 +65,7 @@ class SettingsScreen(sealedActivity: SealedLightActivity) : LightScreen<Unit, Se
                 leftButton = LightBarButton.LightIcon(icon = LightIcons.BACK, contentDescription = "Back", onClick = { goBack() }),
                 center = LightTopBarCenter.Text("Settings"),
             )
-            ScrollColumn(Modifier.weight(1f)) {
+            ScrollColumn(Modifier.weight(1f).swipeBack { goBack() }) {
                 Column(verticalArrangement = Arrangement.spacedBy(0.4f.gridUnitsAsDp())) {
                     ValueField("Display currency", Currencies.label(currency)) { pickCurrency(currency) }
                     LightText(

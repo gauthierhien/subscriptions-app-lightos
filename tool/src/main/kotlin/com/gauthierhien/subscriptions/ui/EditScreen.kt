@@ -57,7 +57,7 @@ class EditViewModel(val app: SubscriptionsApp, id: String?) : LightViewModel<Edi
 
 /**
  * Add or edit (spec 5.3). Each field opens its own screen; nothing is written until SAVE.
- * DELETE sits at the bottom of the form when editing, behind a confirmation screen.
+ * When editing, the trash icon in the bottom bar deletes, behind a confirmation screen.
  */
 class EditScreen(sealedActivity: SealedLightActivity, private val id: String?) :
     LightScreen<EditResult?, EditViewModel>(sealedActivity) {
@@ -100,26 +100,15 @@ class EditScreen(sealedActivity: SealedLightActivity, private val id: String?) :
                             if (result is LightTextEditResult.Submitted) viewModel.update { it.copy(notes = result.text) }
                         }
                     }
-                    if (!d.isNew) {
-                        LightText(
-                            text = "DELETE",
-                            variant = LightTextVariant.Button,
-                            align = TextAlign.Center,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(top = 2f.gridUnitsAsDp())
-                                .lightClickable { confirmDelete(d) }
-                                .padding(vertical = 0.6f.gridUnitsAsDp()),
-                        )
-                    }
                 }
             }
 
             LightBottomBar(
                 items = listOf(
                     LightBarButton.LightIcon(icon = LightIcons.CLOSE, contentDescription = "Cancel", onClick = { goBack(null) }),
-                    null,
                     LightBarButton.Text(text = "SAVE", enabled = d.canSave, onClick = { if (viewModel.save()) goBack(EditResult.SAVED) }),
+                    if (d.isNew) null
+                    else LightBarButton.LightIcon(icon = LightIcons.TRASH, contentDescription = "Delete", onClick = { confirmDelete(d) }),
                 ),
             )
         }

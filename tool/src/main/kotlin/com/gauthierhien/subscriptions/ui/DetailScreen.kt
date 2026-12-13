@@ -53,7 +53,7 @@ class DetailScreen(sealedActivity: SealedLightActivity, private val id: String) 
             val currency = settings.displayCurrency
             val next = Schedule.nextDue(s, today)
 
-            ScrollColumn(Modifier.weight(1f)) {
+            ScrollColumn(Modifier.weight(1f).swipeBack { goBack() }) {
                 LightText(text = s.name, variant = LightTextVariant.Heading)
                 LightText(text = Format.every(s), variant = LightTextVariant.Copy)
 
