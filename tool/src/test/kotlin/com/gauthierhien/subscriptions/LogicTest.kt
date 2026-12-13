@@ -172,6 +172,14 @@ class SortingTest {
     fun byAnnualCostWithUnconvertibleLast() = assertEquals(listOf("Gym", "netflix", "apple", "Bank"), names(SortOrder.ANNUAL_COST))
 }
 
+class NaturalOrderTest {
+    @Test
+    fun accentsCaseAndNumbers() {
+        val names = listOf("Plan 10", "éclair", "plan 2", "Zoo", "Eclair B", "apple")
+        assertEquals(listOf("apple", "éclair", "Eclair B", "plan 2", "Plan 10", "Zoo"), names.sortedWith(com.gauthierhien.subscriptions.logic.NaturalOrder))
+    }
+}
+
 class FormatTest {
     private val today = LocalDate.parse("2026-12-13")
 

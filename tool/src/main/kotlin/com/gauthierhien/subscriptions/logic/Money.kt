@@ -55,7 +55,7 @@ data class Totals(val annual: BigDecimal, val monthly: BigDecimal, val excluded:
 
 object Sorting {
     fun sort(items: List<Subscription>, order: SortOrder, today: LocalDate, currency: String, rates: Rates): List<Subscription> {
-        val byName = compareBy<Subscription, String>(String.CASE_INSENSITIVE_ORDER) { it.name }.thenBy { it.createdAt }
+        val byName = compareBy<Subscription, String>(NaturalOrder) { it.name }.thenBy { it.createdAt }
         return when (order) {
             SortOrder.NEXT_DUE -> items.sortedWith(compareBy<Subscription> { Schedule.nextDue(it, today) }.then(byName))
             SortOrder.NAME -> items.sortedWith(byName)
@@ -66,5 +66,27 @@ object Sorting {
                     unknown.sortedWith(byName)
             }
         }
+    }
+}
+
+/**
+ * Name order: ignores case and accents ("éclair" next to "Eclair"), and reads runs of digits as
+ * numbers ("Plan 2" before "Plan 10").
+ */
+object NaturalOrder : Comparator<String> {
+    private val collator = java.text.Collator.getInstance(java.util.Locale.US).apply { strength = java.text.Collator.PRIMARY }
+    private val CHUNK = Regex("""\d+|\D+""")
+
+    override fun compare(a: String, b: String): Int {
+        val x = CHUNK.findAll(a.trim()).map { it.value }.toList()
+        val y = CHUNK.findAll(b.trim()).map { it.value }.toList()
+        for (i in 0 until minOf(x.size, y.size)) {
+            val p = x[i]
+            val q = y[i]
+            val c = if (p[0].isDigit() && q[0].isDigit()) p.toBigInteger().compareTo(q.toBigInteger()).takeIf { it != 0 } ?: p.length.compareTo(q.length)
+            else collator.compare(p, q)
+            if (c != 0) return c
+        }
+        return x.size.compareTo(y.size)
     }
 }
